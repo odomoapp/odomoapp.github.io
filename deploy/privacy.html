@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chính sách quyền riêng tư — Odomo</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Chính sách quyền riêng tư</h1>
+        <p class="meta">
+          Ứng dụng: <strong>Odomo</strong> · Nhà phát triển:
+          <strong>Trung Duong</strong> · Cập nhật: 20/11/2026
+        </p>
+      </header>
+
+      <p>
+        Odomo là ứng dụng ghi lịch sử bảo dưỡng xe, hoạt động theo nguyên tắc ưu
+        tiên dữ liệu cục bộ (local-first). Ứng dụng chạy được hoàn toàn ngoại
+        tuyến: mọi dữ liệu bạn nhập được lưu ngay trên thiết bị. Odomo không yêu
+        cầu đăng nhập hay kết nối internet, trừ khi bạn chủ động dùng tính năng
+        <strong>Sao lưu</strong> hoặc
+        <strong>Phân tích thông tin bằng AI</strong>.
+      </p>
+
+      <h2>Dữ liệu lưu trên thiết bị</h2>
+      <p>
+        Thông tin về xe, các sự kiện bảo dưỡng, số km, chi phí và ghi chú của bạn
+        được lưu trong cơ sở dữ liệu nằm trên chính thiết bị. Nếu bạn không đăng
+        nhập, toàn bộ dữ liệu này <strong>không rời khỏi máy</strong>. Gỡ ứng dụng
+        sẽ xóa toàn bộ dữ liệu cục bộ này.
+      </p>
+
+      <h2>Nội dung do người dùng tạo</h2>
+      <p>
+        Người dùng chịu toàn bộ trách nhiệm về các nội dung nhập vào Odomo (tên
+        xe, tiêu đề sự kiện, ghi chú và các trường tự do khác). Dữ liệu này được
+        lưu cục bộ trên thiết bị và trong bản sao lưu riêng tư cá nhân — không
+        hiển thị công khai hay chia sẻ với người dùng khác. Odomo không xem xét,
+        kiểm duyệt hoặc lọc các nội dung này.
+      </p>
+      <p>
+        Khi sử dụng tính năng nhập liệu bằng AI, nội dung cung cấp sẽ được gửi
+        tới nhà cung cấp mô hình ngôn ngữ bên thứ ba để xử lý. Chi tiết xem tại
+        mục <a href="#ai-parsing">Phân tích thông tin bằng AI</a>.
+      </p>
+
+      <h2>Dữ liệu được gửi đi khi bạn đăng nhập (Sao lưu &amp; Khôi phục)</h2>
+      <p>
+        Đăng nhập là tính năng tùy chọn, phục vụ duy nhất một mục đích: sao lưu
+        và khôi phục dữ liệu. Bạn có thể đăng nhập bằng tài khoản Google (trên mọi
+        nền tảng) hoặc Sign in with Apple (chỉ trên iPhone và iPad):
+      </p>
+      <ul>
+        <li>
+          <strong>Thông tin tài khoản</strong> — mã định danh tài khoản, địa chỉ
+          email, tên hiển thị và ảnh đại diện do Google hoặc Apple cung cấp. Thông
+          tin này dùng để nhận biết bản sao lưu nào là của bạn và hiển thị tài
+          khoản đang đăng nhập. Nếu bạn dùng Apple và chọn ẩn email, ứng dụng sẽ
+          nhận một địa chỉ email chuyển tiếp thay cho email thật của bạn.
+        </li>
+        <li>
+          <strong>Tệp sao lưu dữ liệu xe</strong> — một tệp chứa toàn bộ danh sách
+          xe và lịch sử sự kiện của bạn tại thời điểm sao lưu, được nén lại và tải
+          lên kho lưu trữ riêng.
+        </li>
+      </ul>
+      <p>
+        Bản sao lưu được lưu trong một thư mục riêng gắn với mã định danh tài
+        khoản của bạn, trên hạ tầng
+        <a href="https://supabase.com/privacy" rel="noopener">Supabase</a>. Cơ chế
+        kiểm soát truy cập phía máy chủ chỉ cho phép chính tài khoản đó đọc và ghi
+        trong thư mục của mình. Toàn bộ đường truyền được mã hóa qua HTTPS.
+      </p>
+
+      <h2 id="ai-parsing">Dữ liệu được gửi đi khi bạn dùng tính năng Phân tích thông tin bằng AI</h2>
+      <p>
+        Odomo cho phép bạn gõ hoặc nói một câu tiếng Việt tự nhiên — ví dụ
+        <em>“thay nhớt hôm nay 23500 cây hết 120k”</em> — để tự động điền sẵn vào
+        biểu mẫu sự kiện. Để hiểu câu này, ứng dụng gửi nó tới một dịch vụ AI của
+        bên thứ ba là <strong>Groq</strong>; vì vậy tính năng này
+        <strong>cần kết nối internet</strong>. Tính năng này
+        <strong>không yêu cầu đăng nhập</strong>.
+      </p>
+      <p>
+        <strong>Odomo xin phép bạn trước khi gửi.</strong> Lần đầu bạn bấm gửi
+        khi công tắc AI đang bật, ứng dụng hiện một hộp thoại nêu rõ dữ liệu nào
+        được gửi và gửi cho ai. Chỉ khi bạn chọn <strong>Đồng ý</strong> thì dữ
+        liệu mới được gửi đi. Nếu bạn chọn <strong>Từ chối</strong>, không có gì
+        được gửi và công tắc AI được tắt. Lựa chọn đồng ý được lưu trên thiết bị;
+        bạn có thể rút lại bất cứ lúc nào bằng cách tắt công tắc AI.
+      </p>
+      <p>
+        Mỗi lần bạn chủ động dùng tính năng này, những thông tin sau được gửi đi:
+      </p>
+      <ul>
+        <li>
+          <strong>Câu bạn nhập nguyên văn.</strong> Nếu bạn dùng giọng nói, câu
+          được chuyển thành văn bản trước khi gửi; Groq chỉ nhận văn bản,
+          <strong>không bao giờ</strong> nhận âm thanh. Việc chuyển giọng nói
+          thành văn bản do dịch vụ nhận dạng giọng nói của hệ điều hành đảm nhận
+          (Apple trên iPhone, Google trên Android) và có thể diễn ra trên máy chủ
+          của họ. Odomo không lưu và không tự gửi bản ghi âm đi đâu.
+        </li>
+        <li>
+          <strong>Múi giờ và ngôn ngữ của thiết bị</strong> — cần thiết để AI quy
+          đổi chính xác các mốc thời gian tương đối như “hôm nay”, “hôm qua”.
+        </li>
+        <li>
+          <strong>Số km mới nhất của xe</strong> — lấy từ dữ liệu đã lưu trên máy,
+          giúp AI hiểu các con số trong câu.
+        </li>
+        <li>
+          <strong>Tên các xe của bạn</strong> — chỉ gửi khi bạn có từ 2 xe trở
+          lên, để AI biết câu đang nói về xe nào; nếu bạn chỉ có 1 xe, tên xe
+          không được gửi.
+        </li>
+        <li>
+          <strong>Một mã định danh thiết bị ngẫu nhiên</strong> — dùng để giới hạn
+          tần suất truy cập (rate limiting), chống lạm dụng.
+        </li>
+      </ul>
+      <p>
+        Yêu cầu này đi qua <strong>máy chủ của Odomo</strong> (chạy trên hạ tầng
+        Supabase) rồi mới tới Groq. Máy chủ dùng nó để đếm số lượt dùng AI mỗi
+        ngày: nếu bạn đã đăng nhập, lượt dùng được tính theo tài khoản (xác minh
+        qua phiên đăng nhập); nếu chưa, tính theo mã thiết bị. Máy chủ cũng giới
+        hạn số lượt theo thiết bị và theo địa chỉ IP để chống lạm dụng. Các bộ đếm
+        này chỉ lưu <strong>dạng mã băm</strong> (không lưu mã thiết bị, tài khoản
+        hay IP nguyên gốc), không chứa câu bạn nhập và tự xóa sau khoảng 2 ngày.
+        Thông tin tài khoản và địa chỉ IP <strong>không được chuyển tới
+        Groq</strong>.
+      </p>
+      <p>
+        Dữ liệu gửi tới Groq <strong>không chứa</strong> thông tin tài khoản,
+        email, biển số xe, hãng/dòng xe hay lịch sử bảo dưỡng. Máy chủ của Odomo
+        không ghi lại câu bạn nhập. Groq xử lý dữ liệu với vai trò
+        <strong>bên xử lý dữ liệu</strong> theo hợp đồng dịch vụ và Phụ lục xử lý
+        dữ liệu (DPA) của họ: chỉ xử lý để trả kết quả cho Odomo,
+        <strong>không dùng nội dung này để huấn luyện mô hình AI</strong>, không
+        bán hay chia sẻ dữ liệu. Theo mặc định Groq không lưu nội dung yêu cầu;
+        họ chỉ lưu tạm (tối đa 30 ngày) khi cần xử lý sự cố hoặc điều tra lạm
+        dụng.
+      </p>
+      <p>
+        Tính năng này hoàn toàn tùy chọn: bạn luôn có thể tự nhập bằng biểu mẫu
+        thủ công thay vì dùng AI, và có thể từ chối khi ứng dụng hỏi. Bạn cũng có
+        thể <strong>tắt hẳn tính năng Phân tích thông tin bằng AI</strong> trong
+        phần Cài đặt hoặc ngay trên khung nhập nhanh; khi đã tắt, câu của bạn
+        <strong>chỉ được đọc trên máy và không rời khỏi điện thoại</strong>. Khi
+        không có mạng, ứng dụng cũng tự hiểu câu ngay trên máy trong khả năng của
+        nó và không gửi gì đi cả. Kết quả AI trả về chỉ là bản nháp —
+        <strong>bạn luôn là người duyệt và bấm lưu cuối cùng</strong>.
+      </p>
+
+      <h2>Dữ liệu chẩn đoán sự cố và thống kê sử dụng</h2>
+      <p>
+        Để biết ứng dụng có gặp lỗi ngoài thực tế hay không, một số phiên bản ứng
+        dụng có thể gửi <strong>báo cáo sự cố</strong> (Crashlytics) và
+        <strong>thống kê sử dụng ẩn danh</strong> (Analytics) tới
+        <strong>Firebase</strong> (Google):
+      </p>
+      <ul>
+        <li>
+          <strong>Báo cáo sự cố</strong> — gồm dấu vết lỗi (stack trace), kiểu máy,
+          phiên bản hệ điều hành và một mã cài đặt ngẫu nhiên do Firebase tự sinh.
+        </li>
+        <li>
+          <strong>Thống kê sử dụng</strong> — gồm các thao tác cơ bản như mở màn
+          hình hay lưu bản ghi, kèm cùng mã cài đặt đó.
+        </li>
+      </ul>
+      <p>
+        Các báo cáo này <strong>không đi kèm nội dung của bạn</strong>: không có
+        câu nhập AI, không có thông tin sự kiện, biển số, hãng xe, tài khoản hay
+        email. Dữ liệu này chỉ dùng để giữ ứng dụng ổn định, không dùng cho quảng
+        cáo và không theo dõi bạn giữa các ứng dụng khác. Những phiên bản không bật
+        tính năng này không gửi gì trong mục này.
+      </p>
+
+      <h2>Những gì Odomo không làm</h2>
+      <ul>
+        <li>Không bán hay kinh doanh dữ liệu của bạn dưới bất kỳ hình thức nào.</li>
+        <li>Không hiển thị quảng cáo và không theo dõi bạn cho mục đích quảng cáo.</li>
+        <li>Không thu thập vị trí của bạn.</li>
+        <li>Không yêu cầu tài khoản để dùng các tính năng ghi chép cơ bản.</li>
+      </ul>
+
+      <h2>Các bên thứ ba</h2>
+      <p>
+        Odomo sử dụng một số dịch vụ bên thứ ba để vận hành các tính năng trực
+        tuyến. Khi dùng các tính năng đó, dữ liệu tương ứng nêu trên có thể được
+        truyền tới và lưu trên máy chủ của các bên này (đặt tại nước ngoài, chủ
+        yếu ở Hoa Kỳ), qua kết nối mã hóa HTTPS.
+      </p>
+      <p>
+        <strong>Mức bảo vệ tương đương.</strong> Odomo chỉ chia sẻ dữ liệu với
+        các bên cam kết bảo vệ dữ liệu ở mức tương đương hoặc cao hơn chính sách
+        này. Các bên xử lý dữ liệu thay mặt Odomo (Groq, Supabase, Firebase) bị
+        ràng buộc bởi phụ lục xử lý dữ liệu (DPA) của họ: chỉ xử lý dữ liệu theo
+        chỉ dẫn của Odomo và cho đúng mục đích nêu trên, áp dụng các biện pháp
+        bảo mật kỹ thuật và tổ chức (như mã hóa khi truyền và khi lưu, kiểm soát
+        truy cập), giữ bí mật, thông báo khi có sự cố rò rỉ, và dùng cơ chế pháp
+        lý phù hợp (như Điều khoản hợp đồng mẫu) khi chuyển dữ liệu ra nước
+        ngoài. Google và Apple xử lý việc đăng nhập và nhận dạng giọng nói theo
+        chính sách quyền riêng tư của chính họ, là chính sách mà bạn đã chấp nhận
+        khi dùng tài khoản và thiết bị của họ.
+      </p>
+      <ul>
+        <li>
+          <strong>Google Sign-In &amp; Firebase</strong> (Google LLC) — xác thực
+          tài khoản, và nhận báo cáo sự cố/thống kê ẩn danh trên các phiên bản có
+          bật.
+          <a href="https://policies.google.com/privacy" rel="noopener"
+            >Chính sách của Google</a
+          >.
+        </li>
+        <li>
+          <strong>Sign in with Apple</strong> (Apple Inc.) — xác thực tài khoản,
+          chỉ trên iPhone và iPad.
+          <a href="https://www.apple.com/legal/privacy/" rel="noopener"
+            >Chính sách của Apple</a
+          >.
+        </li>
+        <li>
+          <strong>Dịch vụ nhận dạng giọng nói của hệ điều hành</strong> (Apple
+          trên iPhone, Google trên Android) — chuyển giọng nói thành văn bản khi
+          bạn dùng nhập bằng giọng nói. Theo chính sách của Apple và Google nêu
+          trong mục này.
+        </li>
+        <li>
+          <strong>Supabase</strong> (Supabase Inc.) — lưu trữ tệp sao lưu và thông
+          tin tài khoản sao lưu; chạy máy chủ chuyển tiếp yêu cầu AI tới Groq và
+          lưu các bộ đếm lượt dùng (dạng mã băm).
+          <a href="https://supabase.com/privacy" rel="noopener"
+            >Chính sách của Supabase</a
+          >.
+        </li>
+        <li>
+          <strong>Groq</strong> (Groq, Inc.) — xử lý câu bạn gõ hoặc nói khi dùng
+          tính năng Phân tích thông tin bằng AI, chỉ sau khi bạn đồng ý.
+          <a href="https://groq.com/privacy-policy/" rel="noopener"
+            >Chính sách của Groq</a
+          >,
+          <a
+            href="https://console.groq.com/docs/legal/customer-data-processing-addendum"
+            rel="noopener"
+            >DPA của Groq</a
+          >.
+        </li>
+      </ul>
+
+      <h2>Quyền của bạn</h2>
+      <ul>
+        <li>
+          <strong>Ngừng sao lưu bất cứ lúc nào</strong> bằng cách chọn
+          <strong>Đăng xuất</strong> trong ứng dụng — thao tác này không xóa dữ
+          liệu trên máy.
+        </li>
+        <li>
+          <strong>Xóa toàn bộ tài khoản và bản sao lưu đám mây</strong> — ngay
+          trong ứng dụng hoặc bằng email, theo hướng dẫn tại
+          <a href="delete-account.html">trang xóa tài khoản</a>.
+        </li>
+        <li>
+          <strong>Không dùng tính năng Phân tích thông tin bằng AI</strong> nếu
+          bạn không muốn: chọn <strong>Từ chối</strong> khi ứng dụng xin phép,
+          hoặc nhập sự kiện bằng biểu mẫu thủ công.
+        </li>
+        <li>
+          <strong>Rút lại sự đồng ý gửi dữ liệu cho AI</strong> bất cứ lúc nào
+          bằng cách tắt công tắc AI trong Cài đặt hoặc trên khung nhập nhanh; từ
+          đó câu bạn nhập không rời khỏi điện thoại.
+        </li>
+      </ul>
+
+      <h2>Liên hệ</h2>
+      <p>
+        Mọi câu hỏi về quyền riêng tư hoặc yêu cầu liên quan, vui lòng liên hệ nhà
+        phát triển qua email:
+        <a href="mailto:trungduong.dev@gmail.com">trungduong.dev@gmail.com</a>.
+      </p>
+
+      <div class="en" id="en" lang="en">
+        <h2>Privacy policy (English summary)</h2>
+        <p>
+          Odomo is a vehicle maintenance logging app by
+          <strong>Trung Duong</strong>, operating on a local-first basis. The app
+          works fully offline: your vehicles, maintenance events, odometer
+          readings, costs, and notes are saved on your device. Neither signing in
+          nor an internet connection is required unless you choose to use the
+          <strong>Backup</strong> or <strong>AI parsing</strong> features.
+        </p>
+        <p>
+          <strong>Backup &amp; Restore (on sign-in).</strong> When you sign in —
+          via Google Sign-In, or Sign in with Apple on iPhone and iPad only — the
+          app receives your account identifier, email address, display name and
+          avatar URL, and uploads a single compressed file holding your vehicle
+          and event data as of that backup. If you sign in with Apple and hide
+          your email, Apple gives the app a forwarding address instead of your
+          real one. The file is stored in a private folder tied to your account,
+          hosted by Supabase, transferred over HTTPS, and readable and writable
+          only by that account under server-side access rules.
+        </p>
+        <p>
+          <strong>User-generated content.</strong> You are solely responsible
+          for any content entered into Odomo (vehicle names, event titles,
+          notes, etc.). This content is stored locally on your device and in
+          your private backup — never publicly displayed or shared. Odomo does
+          not review, moderate, or filter user-generated content. When you use
+          the AI input feature, your content is sent to a third-party language
+          model provider for processing, as described under AI parsing below.
+        </p>
+        <p id="ai-parsing-en">
+          <strong>AI parsing (Groq).</strong> You can type or speak one Vietnamese
+          sentence to auto-fill an event draft. This optional feature needs an
+          internet connection and requires no sign-in. <strong>Nothing is sent
+          until you agree:</strong> the first time you send with the AI switch on,
+          the app shows a dialog naming what is sent and to whom; Decline sends
+          nothing and turns the AI switch off, and you can withdraw consent at any
+          time by turning the switch off. It sends your verbatim
+          sentence (speech is first transcribed by the operating system's speech
+          recognition service, Apple on iPhone and Google on Android, which may
+          process the audio on its own servers; Groq receives text only, and
+          Odomo never stores or sends the audio itself),
+          the device timezone and language, the latest odometer readings of your
+          vehicles, your vehicle names (only if you own two or more vehicles), and
+          a random device ID for rate limiting to <strong>Groq</strong>, via
+          Odomo's server on Supabase. Nothing else goes to Groq: no account info,
+          email, IP address, license plate, make or model, or maintenance history.
+          Odomo's server counts daily AI usage per account when you are signed in
+          (verified from your session) or per device otherwise, and caps requests
+          per device and per network; these counters hold only hashes, never your
+          sentence, and are deleted after about two days. Odomo keeps no log of
+          what you typed. Groq acts as a data processor under its Services
+          Agreement and Data Processing Addendum: it does not train models on
+          your input, does not sell or share it, and by default does not retain
+          it, keeping a request for up to 30 days only to troubleshoot or
+          investigate abuse. The AI only ever
+          produces a draft that you review and confirm; when offline, the sentence
+          is parsed on the device and nothing is sent. You can also
+          <strong>turn AI parsing off entirely</strong> in Settings or on the
+          capture panel — while off, your sentence is parsed on the device and
+          never leaves your phone.
+        </p>
+        <p>
+          <strong>Diagnostics &amp; Analytics (Firebase).</strong> Some builds send
+          crash reports (stack trace, device model, OS version, a random
+          Firebase-generated install id) and anonymous usage analytics (events
+          like opening a screen or saving a log, tied to that install id) to
+          Firebase (Google), only to keep the app stable. None of your content is
+          attached — no typed sentence, no events, no plate, no make or model, no
+          account, no email. It is never used for advertising and does not track
+          you across other apps. Builds without this feature enabled send none of
+          it.
+        </p>
+        <p>
+          <strong>Third parties and equal protection.</strong> Data goes, over
+          HTTPS, only to Google (Sign-In, Firebase, Android speech recognition),
+          Apple (Sign in with Apple, iPhone speech recognition),
+          Supabase (backup storage, the AI relay and usage counters) and Groq
+          (AI parsing), mostly in the United States. Odomo shares data only with
+          parties that protect it at the same or a higher level than this policy:
+          its processors (Groq, Supabase, Firebase) are bound by data processing
+          addendums that limit processing to Odomo's instructions and the purposes
+          above, require technical and organizational security measures,
+          confidentiality and breach notification, and use Standard Contractual
+          Clauses for international transfers. Google and Apple handle sign-in
+          and speech recognition under their own privacy policies.
+        </p>
+        <p>
+          <strong>What Odomo does not do.</strong> It does not sell your data, show
+          ads, track you for advertising, or collect your location. No account is
+          required for the core logging features.
+        </p>
+        <p>
+          <strong>Your choices.</strong> Sign out at any time to stop backing up
+          without losing local data, delete your account and all backups (see
+          <a href="delete-account.html">the account deletion page</a>), or simply
+          decline the AI consent dialog, turn the AI switch off to withdraw
+          consent, or use the manual form instead of AI parsing. Questions:
+          <a href="mailto:trungduong.dev@gmail.com">trungduong.dev@gmail.com</a>.
+        </p>
+      </div>
+
+      <nav>
+        <a href="index.html">Odomo</a>
+        <a href="delete-account.html">Xóa tài khoản</a>
+      </nav>
+    </main>
+  </body>
+</html>

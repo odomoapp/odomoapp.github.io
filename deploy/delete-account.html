@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Xóa tài khoản — Odomo</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Xóa tài khoản Odomo</h1>
+        <p class="meta">
+          Ứng dụng: <strong>Odomo</strong> · Nhà phát triển:
+          <strong>Trung Duong</strong>
+        </p>
+      </header>
+
+      <p>
+        Bạn có thể xóa tài khoản Odomo ngay tại trang này bằng cách đăng nhập, hoặc
+        trong ứng dụng, hoặc bằng cách gửi email. Không cần cài lại ứng dụng chỉ để
+        gửi yêu cầu xóa. Xóa tài khoản là thao tác
+        <strong>không thể hoàn tác</strong>; hãy đọc kỹ mục
+        <a href="#gi-bi-xoa">Những gì bị xóa</a> bên dưới trước khi thực hiện.
+      </p>
+
+      <h2>Cách 1 — Xóa trực tuyến ngay tại đây</h2>
+
+      <div class="card selfserve">
+        <!-- Signed out -->
+        <div id="stateSignedOut">
+          <p>
+            Đăng nhập bằng chính tài khoản Google bạn dùng cho Odomo để xác minh
+            danh tính, sau đó xác nhận xóa. Trang chỉ có thể xóa đúng tài khoản
+            đang đăng nhập.
+          </p>
+          <button id="signInBtn" class="btn" type="button">
+            Đăng nhập với Google
+          </button>
+        </div>
+
+        <!-- Signed in -->
+        <div id="stateSignedIn" class="hidden">
+          <p>
+            Đang đăng nhập với:
+            <strong id="accountEmail" class="account-email"></strong>
+          </p>
+          <p>
+            Thao tác này sẽ xóa vĩnh viễn bản ghi tài khoản và toàn bộ bản sao lưu
+            trên đám mây của tài khoản trên (xem chi tiết ở
+            <a href="#gi-bi-xoa">Những gì bị xóa</a>).
+            <strong>Không thể hoàn tác.</strong>
+          </p>
+          <label class="ack">
+            <input id="ackBox" type="checkbox" />
+            <span>Tôi hiểu tài khoản và bản sao lưu trên đám mây sẽ bị xóa vĩnh viễn.</span>
+          </label>
+          <button id="deleteBtn" class="btn btn-danger" type="button" disabled>
+            Xóa tài khoản
+          </button>
+          <p>
+            <button id="signOutBtn" class="linkbtn" type="button">
+              Đăng xuất / đổi tài khoản
+            </button>
+          </p>
+        </div>
+
+        <!-- Working -->
+        <div id="stateWorking" class="hidden">
+          <p>Đang xóa tài khoản…</p>
+        </div>
+
+        <!-- Done -->
+        <div id="stateDone" class="hidden">
+          <p class="status ok">
+            <strong>Đã xóa tài khoản.</strong> Bản ghi tài khoản và toàn bộ bản sao
+            lưu trên đám mây đã bị xóa vĩnh viễn. Bạn có thể đóng trang này.
+          </p>
+        </div>
+
+        <!-- Error -->
+        <div id="stateError" class="hidden">
+          <p class="status err" id="errorText"></p>
+          <button id="retryBtn" class="linkbtn" type="button">Thử lại</button>
+        </div>
+      </div>
+
+      <h2>Cách 2 — Xóa trong ứng dụng</h2>
+      <ol>
+        <li>Mở Odomo và đăng nhập vào tài khoản của bạn.</li>
+        <li>Vào <strong>Cài đặt</strong> (biểu tượng ở góc trên bên phải).</li>
+        <li>
+          Trong mục <strong>Sao lưu</strong>, chọn
+          <strong>Xóa tài khoản</strong>.
+        </li>
+        <li>
+          Đọc kỹ thông báo xác nhận và chọn <strong>Xóa tài khoản</strong>.
+        </li>
+      </ol>
+
+      <h2>Cách 3 — Gửi email yêu cầu</h2>
+      <p>
+        Nếu không đăng nhập trực tuyến được, bạn có thể gửi email tới
+        <a href="mailto:trungduong.dev@gmail.com?subject=Yeu%20cau%20xoa%20tai%20khoan%20Odomo"
+          >trungduong.dev@gmail.com</a
+        >
+        từ chính địa chỉ email gắn với tài khoản của bạn (email Google, hoặc email
+        Apple bạn dùng để đăng nhập), với tiêu đề
+        <em>Yêu cầu xóa tài khoản Odomo</em>. Yêu cầu được xử lý trong vòng 30
+        ngày, thông thường chỉ trong vài ngày làm việc.
+      </p>
+      <p class="note">
+        Nếu bạn đăng nhập bằng Apple và chọn ẩn email, bạn có thể không gửi thư mới
+        được từ địa chỉ email chuyển tiếp đó. Trong trường hợp này, hãy xóa tài
+        khoản ngay trong ứng dụng (Cách 2).
+      </p>
+
+      <div class="card" id="gi-bi-xoa">
+        <h3>Những gì bị xóa</h3>
+        <ul>
+          <li>
+            <strong>Bản ghi tài khoản</strong> — mã định danh và thông tin tài
+            khoản của bạn trên máy chủ.
+          </li>
+          <li>
+            <strong>Toàn bộ bản sao lưu đám mây</strong> — tất cả các tệp sao lưu
+            của tài khoản đó trên bộ nhớ đám mây đều bị xóa hoàn toàn.
+          </li>
+          <li>
+            <strong>Dữ liệu trên thiết bị hiện tại</strong> — tệp dữ liệu thuộc
+            tài khoản đó trên chính chiếc máy bạn thực hiện thao tác xóa sẽ bị xóa
+            khỏi thiết bị.
+          </li>
+        </ul>
+
+        <h3>Những gì không bị xóa</h3>
+        <ul>
+          <li>
+            <strong>Dữ liệu cục bộ khi chưa đăng nhập</strong> — dữ liệu bạn ghi
+            khi <em>chưa</em> đăng nhập tài khoản nào chỉ nằm trên thiết bị, không
+            thuộc về tài khoản đám mây nào và không được gửi đi đâu. Gỡ ứng dụng sẽ
+            xóa nó.
+          </li>
+          <li>
+            <strong>Bản dữ liệu trên các thiết bị khác</strong> — thao tác xóa
+            không tự động xóa tệp dữ liệu cục bộ trên các thiết bị khác mà bạn từng
+            đăng nhập. Hãy đăng xuất/xóa tài khoản trên từng máy đó, hoặc gỡ ứng
+            dụng khỏi máy.
+          </li>
+        </ul>
+
+        <h3>Thời gian lưu giữ</h3>
+        <p>
+          Không lưu giữ. Bản ghi tài khoản và tất cả các tệp sao lưu trên đám mây
+          bị xóa vĩnh viễn ngay khi yêu cầu được thực hiện. Không có bản sao dự
+          phòng nào được giữ lại.
+        </p>
+      </div>
+
+      <p>
+        Xóa tài khoản là thao tác <strong>không thể hoàn tác</strong>. Nếu bạn chỉ
+        muốn dừng sao lưu mà vẫn giữ dữ liệu trên máy, hãy chọn
+        <strong>Đăng xuất</strong> — thao tác đó không xóa bất kỳ dữ liệu nào.
+      </p>
+
+      <div class="en">
+        <h2>Account deletion (English summary)</h2>
+        <p>
+          App: <strong>Odomo</strong>. Developer: <strong>Trung Duong</strong>.
+          You can delete your account right on this page: sign in with the Google
+          account you use for Odomo, tick the confirmation box, and press
+          <strong>Delete account</strong> — the page can only delete the signed-in
+          account. Alternatively, open Odomo, sign in, go to
+          <strong>Settings</strong> (Cài đặt) →
+          <strong>Backup</strong> (Sao lưu) →
+          <strong>Delete account</strong> (Xóa tài khoản); or email
+          <a href="mailto:trungduong.dev@gmail.com">trungduong.dev@gmail.com</a>
+          from the address associated with your account with the subject
+          <em>Delete Odomo Account</em>. Email requests are processed within 30 days
+          (usually within a few business days). If you signed in with Apple and hid
+          your email, delete from within the app instead.
+        </p>
+        <p>
+          Deleted upon request: your account authentication record on the server,
+          all cloud backup files associated with that account, and that account's
+          local data file on the device where you perform the deletion. Not
+          deleted: offline data logged while signed out (it stays only on the
+          device and is removed by uninstalling), and local data files on other
+          devices you previously signed in on. No data or backups are retained
+          after deletion.
+        </p>
+      </div>
+
+      <nav>
+        <a href="index.html">Odomo</a>
+        <a href="privacy.html">Chính sách quyền riêng tư</a>
+      </nav>
+    </main>
+
+    <script>
+      // Self-serve deletion, no external library: the page talks to Supabase's
+      // REST endpoints directly with fetch, so it loads and runs with nothing
+      // from a CDN — the same reason style.css pulls no remote assets.
+      //
+      // Both values below are PUBLIC by design (the app ships the same
+      // publishable key). The service role key is never here — the delete runs
+      // inside the Edge Function, which reads the account from the JWT alone.
+      const SUPABASE_URL = "https://ufdcubftsjcowulsgsry.supabase.co";
+      const SUPABASE_KEY = "sb_publishable_wqz3Os7UpWce1YyeZOcAKQ_Tv9LrWoy";
+
+      const $ = (id) => document.getElementById(id);
+      const show = (id) => {
+        for (const s of ["SignedOut", "SignedIn", "Working", "Done", "Error"]) {
+          $("state" + s).classList.toggle("hidden", "state" + s !== id);
+        }
+      };
+
+      let session = null; // { token, userId, email }
+
+      function fail(message) {
+        $("errorText").textContent = message;
+        show("stateError");
+      }
+
+      // Supabase returns the session in the URL fragment after the OAuth round
+      // trip, or an error there / in the query string. Read it, then wipe it
+      // from the address bar so no token lingers in history.
+      function readRedirect() {
+        const hash = new URLSearchParams(location.hash.slice(1));
+        const query = new URLSearchParams(location.search);
+        const err =
+          hash.get("error_description") ||
+          query.get("error_description") ||
+          hash.get("error") ||
+          query.get("error");
+        const token = hash.get("access_token");
+        if (location.hash || query.get("error")) {
+          history.replaceState(null, "", location.pathname);
+        }
+        return { token, err };
+      }
+
+      async function loadAccount(token) {
+        const res = await fetch(SUPABASE_URL + "/auth/v1/user", {
+          headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + token },
+        });
+        if (!res.ok) {
+          throw new Error("phiên đăng nhập không hợp lệ (" + res.status + ")");
+        }
+        const user = await res.json();
+        session = {
+          token,
+          userId: user.id,
+          email: user.email || "(không rõ email)",
+        };
+        $("accountEmail").textContent = session.email;
+        $("ackBox").checked = false;
+        $("deleteBtn").disabled = true;
+        show("stateSignedIn");
+      }
+
+      async function deleteAccount() {
+        show("stateWorking");
+        try {
+          const res = await fetch(SUPABASE_URL + "/functions/v1/delete-account", {
+            method: "POST",
+            headers: {
+              apikey: SUPABASE_KEY,
+              Authorization: "Bearer " + session.token,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ user_id: session.userId }),
+          });
+          if (!res.ok) {
+            const detail = await res.text();
+            throw new Error("mã lỗi " + res.status + ". " + detail);
+          }
+          session = null;
+          show("stateDone");
+        } catch (e) {
+          fail(
+            "Không xóa được tài khoản. Tài khoản và dữ liệu vẫn còn nguyên. " +
+              (e && e.message ? e.message : "") +
+              " Vui lòng thử lại, hoặc dùng Cách 2/Cách 3.",
+          );
+        }
+      }
+
+      function signIn() {
+        const back = location.origin + location.pathname;
+        location.href =
+          SUPABASE_URL +
+          "/auth/v1/authorize?provider=google&redirect_to=" +
+          encodeURIComponent(back);
+      }
+
+      async function signOut() {
+        try {
+          if (session) {
+            await fetch(SUPABASE_URL + "/auth/v1/logout?scope=local", {
+              method: "POST",
+              headers: {
+                apikey: SUPABASE_KEY,
+                Authorization: "Bearer " + session.token,
+              },
+            });
+          }
+        } catch (_) {
+          // Signing out is best-effort; dropping the local session is enough.
+        }
+        session = null;
+        show("stateSignedOut");
+      }
+
+      $("signInBtn").addEventListener("click", signIn);
+      $("retryBtn").addEventListener("click", () =>
+        session ? show("stateSignedIn") : show("stateSignedOut"),
+      );
+      $("signOutBtn").addEventListener("click", signOut);
+      $("ackBox").addEventListener("change", (e) => {
+        $("deleteBtn").disabled = !e.target.checked;
+      });
+      $("deleteBtn").addEventListener("click", deleteAccount);
+
+      // Boot: resolve the redirect if we just came back from Google.
+      (async () => {
+        const { token, err } = readRedirect();
+        if (err) {
+          fail("Đăng nhập không thành công: " + err);
+          return;
+        }
+        if (token) {
+          try {
+            await loadAccount(token);
+          } catch (e) {
+            fail("Không đọc được tài khoản: " + (e && e.message ? e.message : ""));
+          }
+          return;
+        }
+        show("stateSignedOut");
+      })();
+    </script>
+  </body>
+</html>

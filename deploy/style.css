@@ -1,0 +1,178 @@
+/* One stylesheet for all three pages. No fonts, images, or scripts are loaded
+   from anywhere: Play checks the deletion page actually loads, and a page that
+   depends on a CDN is a page that can fail review for a reason nobody controls. */
+
+:root {
+  --ink: #2c2c2c;
+  --ink-secondary: #5f5a55;
+  --accent: #c17a3a;
+  --surface: #fbf7f2;
+  --card: #ffffff;
+  --border: rgba(44, 44, 44, 0.12);
+  --danger: #b3261e;
+  --ok: #2e7d32;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 20px 64px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+header {
+  margin-bottom: 32px;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.25;
+  margin: 0 0 8px;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 32px 0 8px;
+}
+
+h3 {
+  font-size: 17px;
+  margin: 24px 0 4px;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 16px;
+}
+
+ul,
+ol {
+  padding-left: 22px;
+}
+
+a {
+  color: var(--accent);
+}
+
+.meta {
+  color: var(--ink-secondary);
+  font-size: 15px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin: 24px 0;
+}
+
+.en {
+  color: var(--ink-secondary);
+  font-size: 15px;
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+  padding-top: 20px;
+}
+
+.note {
+  color: var(--ink-secondary);
+  font-size: 15px;
+  border-left: 3px solid var(--accent);
+  padding: 4px 0 4px 14px;
+  margin: 0 0 16px;
+}
+
+nav {
+  margin-top: 40px;
+  font-size: 15px;
+}
+
+nav a {
+  margin-right: 16px;
+}
+
+/* Self-serve deletion controls (Cách 1). */
+
+.hidden {
+  display: none;
+}
+
+.selfserve p:last-child {
+  margin-bottom: 0;
+}
+
+.btn {
+  appearance: none;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  padding: 12px 20px;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-danger {
+  background: var(--danger);
+}
+
+.linkbtn {
+  appearance: none;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 15px;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.account-email {
+  word-break: break-all;
+}
+
+/* The whole row is the target: tapping the label toggles the box. */
+.ack {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 18px;
+  cursor: pointer;
+}
+
+.ack input {
+  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--danger);
+}
+
+.status.ok {
+  color: var(--ok);
+}
+
+.status.err {
+  color: var(--danger);
+}
